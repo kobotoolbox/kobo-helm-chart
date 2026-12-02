@@ -13,7 +13,7 @@ spec:
   {{- end }}
   containers:
     - name: wget
-      image: busybox
+      image: {{ .Values.testConnection.image }}
       command: ['wget']
-      args: ['{{ include "kobo.fullname" . }}:{{ .Values.kpi.service.port }}']
+      args: ['http://{{ include "kobo.fullname" . }}-kpi:{{ .Values.kpi.service.port }}/service_health/minimal/']
   restartPolicy: Never

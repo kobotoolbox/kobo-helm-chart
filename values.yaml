@@ -492,6 +492,11 @@ imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
 
+# Pod run by `helm test`: fetches the kpi health endpoint through the kpi Service
+testConnection:
+  # Image providing wget, for example from a registry mirror
+  image: busybox
+
 serviceAccount:
   # Specifies whether a service account should be created
   create: true
