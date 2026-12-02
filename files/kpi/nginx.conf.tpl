@@ -139,6 +139,15 @@ server {
         alias {{ trimSuffix "/" . }}/;
     }
     {{- end }}
+    {{- with .Values.kpi.nginx.publicMediaPath }}
+
+    # Filesystem storage: explicitly public KPI media (PUBLIC_MEDIA_PATH, e.g.
+    # custom logo and branding), served from the media volume mounted in the sidecar
+    location /media/__public/ {
+        alias {{ trimSuffix "/" . }}/;
+        expires 1d;
+    }
+    {{- end }}
 
     location ~ ^/protected-s3/(.*)$ {
         # Allow internal requests only, i.e. return a 404 to any client who
