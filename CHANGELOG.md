@@ -1,3 +1,6 @@
+# 8.2.0
+- kpi nginx sidecar: `kpi.nginx.publicMediaPath` renders a `/media/__public/` location serving public KPI media (custom logo and branding) from filesystem storage, mounted through `nginx.extraVolumeMounts`.
+
 # 8.1.2
 - Updates the enketo content security policy to support offline mode
 
