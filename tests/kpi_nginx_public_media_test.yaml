@@ -1,0 +1,49 @@
+suite: kpi nginx public media
+templates:
+- kpi/configmap.yaml
+release:
+  name: kobo
+values:
+- values/required.yaml
+tests:
+- it: renders no /media/__public/ location by default
+  documentSelector:
+    path: metadata.name
+    value: kobo-nginx-kpi-conf
+  asserts:
+  - notMatchRegex:
+      path: data["nginx.conf"]
+      pattern: location /media/__public/
+
+- it: renders a /media/__public/ location aliasing publicMediaPath
+  documentSelector:
+    path: metadata.name
+    value: kobo-nginx-kpi-conf
+  set:
+    kpi.nginx.publicMediaPath: /srv/media/kpi/__public/
+  asserts:
+  - matchRegex:
+      path: data["nginx.conf"]
+      pattern: "location /media/__public/ \\{\\s*alias /srv/media/kpi/__public/;\\s*expires 1d;\\s*\\}"
+
+- it: adds the trailing slash to the alias
+  documentSelector:
+    path: metadata.name
+    value: kobo-nginx-kpi-conf
+  set:
+    kpi.nginx.publicMediaPath: /srv/media/kpi/__public
+  asserts:
+  - matchRegex:
+      path: data["nginx.conf"]
+      pattern: "alias /srv/media/kpi/__public/;"
+
+- it: keeps the public location public, unlike /protected/
+  documentSelector:
+    path: metadata.name
+    value: kobo-nginx-kpi-conf
+  set:
+    kpi.nginx.publicMediaPath: /srv/media/kpi/__public
+  asserts:
+  - notMatchRegex:
+      path: data["nginx.conf"]
+      pattern: "location /media/__public/ \\{\\s*internal;"
