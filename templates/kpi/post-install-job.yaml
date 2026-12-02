@@ -15,7 +15,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/component: kpi-job
-        {{- include "kobo.selectorLabels" . | nindent 8 }}
+        {{- include "kobo.podLabels" . | nindent 8 }}
     spec:
       restartPolicy: Never
       {{- with .Values.imagePullSecrets }}

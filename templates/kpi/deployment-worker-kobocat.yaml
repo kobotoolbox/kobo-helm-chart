@@ -23,7 +23,7 @@ spec:
         tag: "{{ .Values.kpi.version }}"
       labels:
         app.kubernetes.io/component: kpi-worker-kobocat
-        {{- include "kobo.selectorLabels" . | nindent 8 }}
+        {{- include "kobo.podLabels" . | nindent 8 }}
     spec:
       serviceAccountName: {{ include "kobo.serviceAccountName" . }}
       securityContext:
