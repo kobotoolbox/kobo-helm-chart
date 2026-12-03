@@ -1,0 +1,38 @@
+suite: test connection
+templates:
+- tests/test-connection.yaml
+release:
+  name: kobo
+values:
+- values/required.yaml
+tests:
+- it: uses busybox by default
+  asserts:
+  - equal:
+      path: spec.containers[0].image
+      value: busybox
+
+- it: uses the configured image
+  set:
+    testConnection.image: registry.example.com/library/busybox:1.37
+  asserts:
+  - equal:
+      path: spec.containers[0].image
+      value: registry.example.com/library/busybox:1.37
+
+- it: fetches the kpi health endpoint through the kpi Service
+  asserts:
+  - equal:
+      path: spec.containers[0].args
+      value:
+      - http://kobo-kpi:80/service_health/minimal/
+
+- it: follows the full name and the kpi Service port
+  set:
+    fullnameOverride: mdc
+    kpi.service.port: 8080
+  asserts:
+  - equal:
+      path: spec.containers[0].args
+      value:
+      - http://mdc-kpi:8080/service_health/minimal/
