@@ -491,6 +491,11 @@ postgresql:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
+# Labels added to every resource and pod of the chart (not to selectors), for example to tag an
+# application or a cost center. Must not redefine a label set by the chart.
+# commonLabels:
+#   app.kubernetes.io/part-of: my-platform
+commonLabels: {}
 
 serviceAccount:
   # Specifies whether a service account should be created

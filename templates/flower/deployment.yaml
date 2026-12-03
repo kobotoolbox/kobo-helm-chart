@@ -24,7 +24,7 @@ spec:
         {{- include "common.tplvalues.render" ( dict "value" .Values.flower.podAnnotations "context" $ ) | nindent 8 }}
         {{- end }}
       labels:
-        {{- include "kobo.selectorLabels" . | nindent 8 }}
+        {{- include "kobo.podLabels" . | nindent 8 }}
         app.kubernetes.io/component: flower
     spec:
       securityContext:

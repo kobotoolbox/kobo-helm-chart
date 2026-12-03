@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app: kpi-metrics
+    {{- with .Values.commonLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   imagePullPolicy: Always
   replicas: 1
@@ -16,7 +19,7 @@ spec:
     metadata:
       labels:
         app: kpi-metrics
-        {{- include "kobo.selectorLabels" . | nindent 8 }}
+        {{- include "kobo.podLabels" . | nindent 8 }}
       annotations:
         ad.datadoghq.com/metrics.checks: |
           {
