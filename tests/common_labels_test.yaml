@@ -1,0 +1,130 @@
+suite: common labels
+templates:
+- enketo/configmap.yaml
+- enketo/deployment.yaml
+- enketo/hpa.yaml
+- enketo/ingress.yaml
+- enketo/pdb.yaml
+- enketo/secrets.yaml
+- enketo/service.yaml
+- flower/deployment.yaml
+- flower/service.yaml
+- kpi/configmap.yaml
+- kpi/deployment-beat.yaml
+- kpi/deployment-worker-kobocat.yaml
+- kpi/deployment-worker-long-running.yaml
+- kpi/deployment-worker-low-priority.yaml
+- kpi/deployment-worker.yaml
+- kpi/deployment.yaml
+- kpi/hpa-worker-kobocat.yaml
+- kpi/hpa-worker-low-priority.yaml
+- kpi/hpa-worker.yaml
+- kpi/hpa.yaml
+- kpi/ingress.yaml
+- kpi/kpi-metrics.yaml
+- kpi/migration-job.yaml
+- kpi/pdb.yaml
+- kpi/post-install-job.yaml
+- kpi/secrets.yaml
+- kpi/service.yaml
+- serviceaccount.yaml
+- tests/test-connection.yaml
+release:
+  name: kobo
+values:
+- values/required.yaml
+set:
+  postInstall.command: ./manage.py create_kobo_superuser
+  kpi.metrics.enabled: true
+  kpi.autoscaling.enabled: true
+  kpi.ingress.enabled: true
+  enketo.autoscaling.enabled: true
+  enketo.ingress.enabled: true
+  flower.enabled: true
+tests:
+- it: adds commonLabels to every resource
+  set:
+    commonLabels:
+      app.kubernetes.io/part-of: my-platform
+      team: data
+  asserts:
+  - equal:
+      path: metadata.labels["app.kubernetes.io/part-of"]
+      value: my-platform
+  - equal:
+      path: metadata.labels.team
+      value: data
+
+- it: adds commonLabels to every pod template
+  set:
+    commonLabels:
+      team: data
+  templates:
+  - enketo/deployment.yaml
+  - flower/deployment.yaml
+  - kpi/deployment-beat.yaml
+  - kpi/deployment-worker-kobocat.yaml
+  - kpi/deployment-worker-long-running.yaml
+  - kpi/deployment-worker-low-priority.yaml
+  - kpi/deployment-worker.yaml
+  - kpi/deployment.yaml
+  - kpi/kpi-metrics.yaml
+  - kpi/migration-job.yaml
+  - kpi/post-install-job.yaml
+  asserts:
+  - equal:
+      path: spec.template.metadata.labels.team
+      value: data
+
+- it: keeps commonLabels out of workload selectors
+  set:
+    commonLabels:
+      team: data
+  templates:
+  - enketo/deployment.yaml
+  - enketo/pdb.yaml
+  - flower/deployment.yaml
+  - kpi/deployment-beat.yaml
+  - kpi/deployment-worker-kobocat.yaml
+  - kpi/deployment-worker-long-running.yaml
+  - kpi/deployment-worker-low-priority.yaml
+  - kpi/deployment-worker.yaml
+  - kpi/deployment.yaml
+  - kpi/kpi-metrics.yaml
+  - kpi/pdb.yaml
+  asserts:
+  - notExists:
+      path: spec.selector.matchLabels.team
+
+- it: keeps commonLabels out of service selectors
+  set:
+    commonLabels:
+      team: data
+  templates:
+  - enketo/service.yaml
+  - flower/service.yaml
+  - kpi/service.yaml
+  asserts:
+  - notExists:
+      path: spec.selector.team
+
+- it: adds no label by default
+  template: kpi/deployment.yaml
+  chart:
+    version: 1.0.0
+  asserts:
+  - equal:
+      path: metadata.labels
+      value:
+        app.kubernetes.io/component: kpi
+        app.kubernetes.io/instance: kobo
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: kobo
+        app.kubernetes.io/version: 2.026.33
+        helm.sh/chart: kobo-1.0.0
+  - equal:
+      path: spec.template.metadata.labels
+      value:
+        app.kubernetes.io/component: kpi
+        app.kubernetes.io/instance: kobo
+        app.kubernetes.io/name: kobo

@@ -30,7 +30,7 @@ spec:
         {{- end }}
       labels:
         app.kubernetes.io/component: kpi
-        {{- include "kobo.selectorLabels" . | nindent 8 }}
+        {{- include "kobo.podLabels" . | nindent 8 }}
     spec:
       serviceAccountName: {{ include "kobo.serviceAccountName" . }}
       securityContext:

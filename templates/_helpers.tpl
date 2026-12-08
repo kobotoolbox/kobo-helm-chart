@@ -38,6 +38,9 @@ helm.sh/chart: {{ include "kobo.chart" . }}
 {{ include "kobo.selectorLabels" . }}
 app.kubernetes.io/version: {{ .Values.kpi.version | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- with .Values.commonLabels }}
+{{ toYaml . }}
+{{- end }}
 {{- end }}
 
 {{/*
@@ -46,6 +49,16 @@ Selector labels
 {{- define "kobo.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "kobo.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+Pod template labels: selector labels and commonLabels
+*/}}
+{{- define "kobo.podLabels" -}}
+{{ include "kobo.selectorLabels" . }}
+{{- with .Values.commonLabels }}
+{{ toYaml . }}
+{{- end }}
 {{- end }}
 
 {{/*
