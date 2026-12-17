@@ -207,6 +207,10 @@ kpi:
     # in the nginx sidecar (see nginx.extraVolumeMounts). Enables the internal
     # /protected/ location used to serve attachments.
     protectedMediaPath: ""
+    # Filesystem storage only: path of the public KPI media folder (MEDIA_ROOT/__public,
+    # e.g. custom logo and branding files) in the nginx sidecar (see nginx.extraVolumeMounts).
+    # Enables the /media/__public/ location serving it to everyone.
+    publicMediaPath: ""
     # When kpi.env.normal.KOBOCAT_URL and the KPI URL (kpi.env.normal.KOBOFORM_URL, or the
     # first kpi.ingress host) are on different hosts: redirect the KoboCAT root to KPI
     # using the scheme from X-Forwarded-Proto.

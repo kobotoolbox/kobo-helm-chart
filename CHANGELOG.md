@@ -1,3 +1,6 @@
+# 8.4.0
+- kpi nginx sidecar: `kpi.nginx.publicMediaPath` renders a `/media/__public/` location serving public KPI media (custom logo and branding) from filesystem storage, mounted through `nginx.extraVolumeMounts`.
+
 # 8.3.0
 - `helm test`: the test Pod fetches `/service_health/minimal/` on the kpi Service; it targeted `<fullname>:<port>`, which no Service answers. `testConnection.image` (default `busybox`) sets its image.
 
